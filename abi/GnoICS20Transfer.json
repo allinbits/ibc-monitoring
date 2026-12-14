@@ -308,6 +308,84 @@
  },
  {
   "type": "function",
+  "name": "limits",
+  "inputs": [
+   {
+    "name": "clientId",
+    "type": "string",
+    "internalType": "string"
+   },
+   {
+    "name": "token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "v",
+    "type": "tuple",
+    "internalType": "struct IGnoICS20ControlsTypes.LimitsView",
+    "components": [
+     {
+      "name": "set",
+      "type": "bool",
+      "internalType": "bool"
+     },
+     {
+      "name": "limits",
+      "type": "tuple",
+      "internalType": "struct IGnoICS20ControlsTypes.Limits",
+      "components": [
+       {
+        "name": "maxPerMessage",
+        "type": "uint256",
+        "internalType": "uint256"
+       },
+       {
+        "name": "dayCap",
+        "type": "uint256",
+        "internalType": "uint256"
+       },
+       {
+        "name": "refundCap",
+        "type": "uint256",
+        "internalType": "uint256"
+       },
+       {
+        "name": "sendMax",
+        "type": "uint256",
+        "internalType": "uint256"
+       },
+       {
+        "name": "sendMin",
+        "type": "uint256",
+        "internalType": "uint256"
+       },
+       {
+        "name": "shift",
+        "type": "uint8",
+        "internalType": "uint8"
+       }
+      ]
+     },
+     {
+      "name": "receiveLevel",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "refundLevel",
+      "type": "uint256",
+      "internalType": "uint256"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
   "name": "multicall",
   "inputs": [
    {
@@ -974,6 +1052,11 @@
       "name": "sendMin",
       "type": "uint256",
       "internalType": "uint256"
+     },
+     {
+      "name": "shift",
+      "type": "uint8",
+      "internalType": "uint8"
      }
     ]
    }
@@ -2069,6 +2152,27 @@
  },
  {
   "type": "error",
+  "name": "GnoSendNotWholeUnit",
+  "inputs": [
+   {
+    "name": "token",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "unit",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
   "name": "ICS20DenomAlreadyExists",
   "inputs": [
    {
@@ -2668,79 +2772,6 @@
     "name": "",
     "type": "bool",
     "internalType": "bool"
-   }
-  ],
-  "stateMutability": "view"
- },
- {
-  "type": "function",
-  "name": "limits",
-  "inputs": [
-   {
-    "name": "clientId",
-    "type": "string",
-    "internalType": "string"
-   },
-   {
-    "name": "token",
-    "type": "address",
-    "internalType": "address"
-   }
-  ],
-  "outputs": [
-   {
-    "name": "",
-    "type": "tuple",
-    "internalType": "struct IGnoICS20ControlsTypes.LimitsView",
-    "components": [
-     {
-      "name": "set",
-      "type": "bool",
-      "internalType": "bool"
-     },
-     {
-      "name": "limits",
-      "type": "tuple",
-      "internalType": "struct IGnoICS20ControlsTypes.Limits",
-      "components": [
-       {
-        "name": "maxPerMessage",
-        "type": "uint256",
-        "internalType": "uint256"
-       },
-       {
-        "name": "dayCap",
-        "type": "uint256",
-        "internalType": "uint256"
-       },
-       {
-        "name": "refundCap",
-        "type": "uint256",
-        "internalType": "uint256"
-       },
-       {
-        "name": "sendMax",
-        "type": "uint256",
-        "internalType": "uint256"
-       },
-       {
-        "name": "sendMin",
-        "type": "uint256",
-        "internalType": "uint256"
-       }
-      ]
-     },
-     {
-      "name": "receiveLevel",
-      "type": "uint256",
-      "internalType": "uint256"
-     },
-     {
-      "name": "refundLevel",
-      "type": "uint256",
-      "internalType": "uint256"
-     }
-    ]
    }
   ],
   "stateMutability": "view"
@@ -3646,6 +3677,11 @@
       "name": "sendMin",
       "type": "uint256",
       "internalType": "uint256"
+     },
+     {
+      "name": "shift",
+      "type": "uint8",
+      "internalType": "uint8"
      }
     ]
    }

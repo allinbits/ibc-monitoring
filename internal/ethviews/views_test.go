@@ -96,6 +96,9 @@ func fixture(t *testing.T) (*Views, ethrpc.Block, *ethrpctest.Server) {
 	lv.Limits.RefundCap = big.NewInt(100_000_000_000)
 	lv.Limits.SendMax = big.NewInt(0)
 	lv.Limits.SendMin = big.NewInt(0)
+	// a non-zero shift (the token's unit on gno.land) after the send limits: the
+	// bucket levels behind it must still decode as themselves
+	lv.Limits.Shift = 6
 	srv.Returns(xferAddr, "limits", lv)
 	srv.Returns(xferAddr, "reserved", big.NewInt(10))
 	srv.Returns(xferAddr, "losses", big.NewInt(20))
@@ -229,6 +232,9 @@ func TestRoute(t *testing.T) {
 	}
 	if r.QuarantineSecs != 7*86400 || r.QuarantineEnd != 1777000000 {
 		t.Fatalf("quarantine: %+v", r)
+	}
+	if len(r.Limits) != 1 || r.Limits[0].Shift != 6 || r.Limits[0].RefundLevel.String() != "456" {
+		t.Fatalf("limits after the shift: %+v", r.Limits)
 	}
 	if len(r.Limits) != 1 || !r.Limits[0].Set || r.Limits[0].DayCap.String() != "100000000000" || r.Limits[0].ReceiveLevel.String() != "123" || r.Limits[0].Losses.String() != "20" || r.Limits[0].Deficit.String() != "5" {
 		t.Fatalf("limits: %+v", r.Limits)

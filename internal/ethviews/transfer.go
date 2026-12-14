@@ -20,6 +20,7 @@ type limitsView struct {
 		RefundCap     *big.Int
 		SendMax       *big.Int
 		SendMin       *big.Int
+		Shift         uint8
 	}
 	ReceiveLevel *big.Int
 	RefundLevel  *big.Int
@@ -230,6 +231,7 @@ func (v *Views) Limits(ctx context.Context, clientID string, token common.Addres
 	l.RefundCap = model.NewAmount(lv.Limits.RefundCap)
 	l.SendMax = model.NewAmount(lv.Limits.SendMax)
 	l.SendMin = model.NewAmount(lv.Limits.SendMin)
+	l.Shift = lv.Limits.Shift
 	l.ReceiveLevel = model.NewAmount(lv.ReceiveLevel)
 	l.RefundLevel = model.NewAmount(lv.RefundLevel)
 	for _, f := range []struct {

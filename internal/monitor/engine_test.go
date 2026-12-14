@@ -134,6 +134,7 @@ func ethFixture(t *testing.T, head time.Time) (*ethviews.Views, *ethrpc.Client, 
 			RefundCap     *big.Int
 			SendMax       *big.Int
 			SendMin       *big.Int
+			Shift         uint8
 		}
 		ReceiveLevel *big.Int
 		RefundLevel  *big.Int

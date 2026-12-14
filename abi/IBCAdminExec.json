@@ -498,6 +498,25 @@
  },
  {
   "type": "event",
+  "name": "EmergencyRecoveryDisabled",
+  "inputs": [
+   {
+    "name": "epoch",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "seq",
+    "type": "uint64",
+    "indexed": true,
+    "internalType": "uint64"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
   "name": "EpochNoticeAcknowledged",
   "inputs": [
    {
@@ -982,8 +1001,29 @@
  },
  {
   "type": "error",
+  "name": "RecoveryPermanentlyDisabled",
+  "inputs": []
+ },
+ {
+  "type": "error",
   "name": "RecoveryState",
   "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "RouteTargetNotEnrolled",
+  "inputs": [
+   {
+    "name": "epoch",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "seq",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ]
  },
  {
   "type": "error",
