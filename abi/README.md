@@ -2,7 +2,8 @@
 
 Extracted with `scripts/extract-abis.py` from a Foundry build (`make build`) of
 [allinbits/gno-eth-ibc](https://github.com/allinbits/gno-eth-ibc) at branch
-`feat/ibc-controls`, revision `72a41de` (solc 0.8.28, via_ir, cancun).
+`feat/wire-unit`, revision `b11c413` (solc 0.8.28, via_ir, cancun): `main`
+with the kind 4 `shift` (the token's unit on gno.land, gno ADR pr6375 §5.5).
 
 | File | Source | Note |
 |---|---|---|

@@ -131,11 +131,15 @@ type EthLimits struct {
 	RefundCap     Amount `json:"refund_cap"`
 	SendMax       Amount `json:"send_max"`
 	SendMin       Amount `json:"send_min"`
-	ReceiveLevel  Amount `json:"receive_level"`
-	RefundLevel   Amount `json:"refund_level"`
-	Reserved      Amount `json:"reserved"`
-	Losses        Amount `json:"losses"`
-	Deficit       Amount `json:"accepted_deficit"`
+	// Shift is the token's unit on gno.land (10^shift base units): Ethereum
+	// refuses a send of it that is not a whole number of units (gno ADR
+	// pr6375 §5.5).
+	Shift        uint8  `json:"shift"`
+	ReceiveLevel Amount `json:"receive_level"`
+	RefundLevel  Amount `json:"refund_level"`
+	Reserved     Amount `json:"reserved"`
+	Losses       Amount `json:"losses"`
+	Deficit      Amount `json:"accepted_deficit"`
 }
 
 // EthIncident is one entry of the transfer app's incidents(clientId).
